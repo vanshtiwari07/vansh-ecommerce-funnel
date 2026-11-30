@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Commerce Conversion Funnel Analysis | Product Analytics Case Study</title>
+<meta name="description" content="A Product Analytics case study: funnel, segmentation, root cause analysis, RICE prioritization and an A/B test design. Loads sample data or your own CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <div><p class="eyebrow">Product Analytics case study</p><h1>E-Commerce Conversion Funnel Analysis</h1>
+    <p class="q">Where are users dropping out of the purchase journey, and what should Product prioritize?</p></div>
+    <div class="src">
+      <span id="srcPill" class="pill sample">Sample data</span>
+      <label class="btn">Load your CSV<input id="file" type="file" accept=".csv,text/csv" hidden></label>
+      <button id="resetBtn" class="btn ghost" type="button">Use sample data</button>
+    </div>
+  </div>
+  <div class="wrap"><p id="srcNote" class="note" role="status"></p></div>
+</header>
+
+<div class="filters"><div class="wrap fin"><span class="fl">Filters</span><div id="filters" class="fgrid"></div><button id="clearF" class="btn ghost sm" type="button">Clear</button></div></div>
+
+<main class="wrap">
+<section aria-labelledby="h-kpi"><h2 id="h-kpi">Product metrics</h2><div id="kpis" class="kpis"></div></section>
+
+<section class="two" aria-labelledby="h-fun">
+  <article class="card"><h2 id="h-fun">Purchase funnel</h2><p class="sub">Distinct users at each stage, stage conversion and drop-off.</p><div id="funnel"></div></article>
+  <article class="card"><div class="ch"><h2>Weekly trend</h2><select id="tm" aria-label="Trend metric"></select></div><p class="sub">Dashed line is the average for the current filter.</p><div id="trend"></div></article>
+</section>
+
+<section aria-labelledby="h-seg"><h2 id="h-seg">Segmentation</h2>
+  <div class="card">
+    <div class="tabs" id="segTabs" role="tablist" aria-label="Segment dimension"></div>
+    <div class="two inner"><div><h3>Overall conversion by segment</h3><div id="segBars"></div></div>
+    <div><h3>Repeat order rate by channel and month</h3><div id="cohort" class="scroll"></div><p class="sub">Cohort-style view: share of completed orders followed by a repeat order within 30 days.</p></div></div>
+    <div class="scroll"><table id="segTable"></table></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-rc"><h2 id="h-rc">Root cause analysis</h2>
+  <p class="sub">Data, segment, anomaly, hypothesis, action. Generated from the loaded data. Hypotheses are <b>not confirmed</b> until validated with session replays, error logs or interviews.</p>
+  <div id="rcards" class="rc"></div>
+</section>
+
+<section aria-labelledby="h-opp"><h2 id="h-opp">Product recommendation</h2>
+  <div class="two">
+    <article class="card"><h3>Top 3 problems <span class="chip">from loaded data</span></h3><ol id="probs" class="plain"></ol></article>
+    <article class="card"><h3>Top 3 opportunities <span class="chip warn">RICE ranked</span></h3><ol id="top3" class="plain"></ol></article>
+  </div>
+  <article class="card"><h3>RICE prioritization</h3>
+    <p class="sub">Reach (% of users affected per quarter), Impact (0.25 to 3), Confidence (%), Effort (person-months). Inputs are <b>illustrative assumptions</b>; edit them to match your context. Score = Reach x Impact x Confidence / Effort.</p>
+    <div class="scroll"><table id="rice"></table></div></article>
+</section>
+
+<section aria-labelledby="h-exp"><h2 id="h-exp">Experiment design</h2>
+  <div class="two">
+    <article class="card"><h3>Mobile-first checkout simplification</h3><p id="expTop" class="sub"></p>
+      <dl class="dl">
+        <dt>Hypothesis</dt><dd>Reducing checkout steps and effort will increase the share of users who complete an order after starting checkout, without hurting order quality.</dd>
+        <dt>Control</dt><dd>Existing checkout flow.</dd>
+        <dt>Treatment</dt><dd>Fewer steps, total cost shown early, clearer errors, simpler payment form.</dd>
+        <dt>Primary metric</dt><dd>Checkout-to-order completion rate.</dd>
+        <dt>Guardrails</dt><dd>Payment success rate, cancellation rate, RTO rate, support contact rate, AOV.</dd>
+        <dt>Expected result</dt><dd>A positive lift in the primary metric. Size is unknown until tested; the MDE below is a planning input, not a forecast.</dd>
+        <dt>Decision rule</dt><dd><b>Ship</b> if the lift is significant at 95% with the interval above the minimum worth building, and no guardrail breaches its limit. <b>Iterate</b> if the signal is unclear. <b>Reject</b> if there is no lift or a guardrail breaks.</dd>
+      </dl></article>
+    <article class="card calc"><h3>Sample size planner</h3><p class="sub">Uses the baseline from the current filter.</p>
+      <p>Baseline (checkout to order) <b id="cBase"></b></p>
+      <label>Minimum detectable lift (percentage points)<input id="mde" type="number" value="2" min="0.1" max="20" step="0.1"></label>
+      <p class="big" id="cN"></p><p class="sub" id="cDays"></p><p class="sub">95% confidence, 80% power, two-sided.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="h-pm"><h2 id="h-pm">PM takeaway</h2>
+  <div class="take"><p class="big2">Product decisions should start with user behavior and evidence.</p>
+  <p>This analysis moves from a business question to a funnel, from the funnel to segments, from segments to anomalies, and from anomalies to hypotheses that a test can settle. Data shows where users drop; it rarely shows why. A PM's job is to keep that line clear, prioritize with a transparent framework, and use experiments to turn assumptions into evidence.</p></div>
+</section>
+</main>
+<footer class="wrap"><p>Portfolio case study. Built-in values are synthetic and illustrative, not results from a real business. Load a CSV to compute real figures in your browser; no data is uploaded.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
